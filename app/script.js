@@ -26,14 +26,14 @@ function make_element(element) {
     element_row.classList.add("element-row")         // Add the class to that row
     var elementNumber = document.createElement("p")  // Create "paragraph 1"
     elementNumber.textContent = element.element      // Add text to "paragraph 1"
-    var atomicNumber = document.createElement("p")   // Create "Paragraph 2"
-    atomicNumber.textContent = "1" // TODO: GET ACTUAL NUMBER
+  //  var atomicNumber = document.createElement("p")   // Create "Paragraph 2"
+   // atomicNumber.textContent = "1" // TODO: GET ACTUAL NUMBER
     element_row.appendChild(elementNumber)           // Append "paragraph 1" to "Second Div"
-    element_row.appendChild(atomicNumber)            // Append "paragraph 2" to "second Div"
+    //element_row.appendChild(atomicNumber)            // Append "paragraph 2" to "second Div"
 
     var element_symbol = document.createElement("p") // Create "Paragraph 3"
     element_symbol.classList.add("atomic-symbol")    // This is the letter
-    element_symbol.textContent = "H" // TODO: GET ACTUAL SYMBOLS
+    element_symbol.textContent = element.symbol // TODO: GET ACTUAL SYMBOLS
 
     var element_name = document.createElement("p")   // Create "Paragraph 4"
     element_name.classList.add("atomic-name")        // This is the name
@@ -101,3 +101,44 @@ async function get_elements() {
 }
 
 get_elements()
+
+
+
+// This code added the symbols to the main JSON using a 3rd-Party API. //
+
+
+// function saveFile(content, fileName, contentType) {
+//   const blob = new Blob([content], { type: contentType });
+  
+//   const url = URL.createObjectURL(blob);
+  
+//   const a = document.createElement("a");
+//   a.href = url;
+//   a.download = fileName; 
+  
+//   document.body.appendChild(a);
+//   a.click();
+  
+//   document.body.removeChild(a);
+//   URL.revokeObjectURL(url);
+// }
+
+
+// async function update_json() {
+//     const response = await fetch("./lickit.json");
+//     const result = await response.json();
+
+//     const elements_api = await fetch("./periodic-table-elements.json")
+//     const elements_result = await elements_api.json();
+//     console.log(elements_result)
+
+//     result.forEach((item) => {
+//         console.log(parseInt(item.element, 10))
+//         item.symbol = elements_result[parseInt(item.element, 10)-1].symbol
+//         console.log(elements_result[parseInt(item.element, 10)-1].symbol)
+//     })
+//     console.log(result)
+//      saveFile(JSON.stringify(result), "lickitwithsymbols.json", "application/json")
+// }
+
+// update_json()
