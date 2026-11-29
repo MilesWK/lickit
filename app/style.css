@@ -3,6 +3,7 @@
     --bad-lick-bg: rgb(255, 179, 0);
     --death-lick-bg: rgb(255, 81, 81);
     --radioactive-bg: rgb(255, 255, 0);
+    --unknown-bg: lightgray;
 
     --box-width: 80px;
     --box-height: 85px;
@@ -94,7 +95,11 @@ font-size: 13px;}
 .radioactive-lick {
     background-color: var(--radioactive-bg);
     border: 2px orange solid;
+}
 
+.unknown-lick {
+    background-color: var(--unknown-bg);
+    border: 2px darkslategray solid; 
 }
 
 .spacer {
@@ -127,4 +132,8 @@ font-size: 13px;}
     color: black;
     font-weight: bold;
     text-decoration: none;
+}
+
+.inbetween-space {
+    height: 30px;
 }

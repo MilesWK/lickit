@@ -21,6 +21,8 @@ function make_element(element) {
         element_div.classList.add("death-lick")
     } else if (element.l === "r") {
         element_div.classList.add("radioactive-lick")
+    } else if (element.l === "u") {
+        element_div.classList.add("unknown-lick")
     }
     var element_row = document.createElement("div")  // Create "Second Div"
     element_row.classList.add("element-row")         // Add the class to that row
@@ -65,9 +67,14 @@ async function get_elements() {
         [1, 1, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1],
         [1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
         [1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-        [1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-        [1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+        [1, 1, 1, 2, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], // The 3 here is to trigger a bottom row before continuing
+        [1, 1, 1, 2, 3, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]  // The 4 here is to trigger a bottom row before continuing
     ]
+
+    bottom_row_outline = [0, 0, 0, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+
+    var bottom_section = document.createElement("div")
+
     var rowNum = 1;
     var eleNum = 1;
     outline.forEach((row) => {
@@ -93,11 +100,46 @@ async function get_elements() {
                 var little_space = document.createElement("div")
                 little_space.classList.add("little-space")
                 rowDiv.appendChild(little_space)
+            } else if (column === 3) {
+                console.log("SECTION TRIGGERED!")
+                var bottomDiv = document.createElement("div")
+                bottomDiv.classList.add("row")
+
+                bottom_row_outline.forEach((bottomcolumn) => {
+                    if (bottomcolumn === 1) {
+                        var element = result.find(element2 => element2.element === String(eleNum));
+
+                        bottomDiv.appendChild(make_element(element))
+
+                        eleNum++
+                        console.log("NICE LITTLE THING")
+                    } else if (bottomcolumn === 0) {
+                        var blank_space = document.createElement("div");
+                        blank_space.classList.add("big-space")
+                        bottomDiv.appendChild(blank_space)
+                    } else if (bottomcolumn === 2) {
+                        var little_space = document.createElement("div")
+                        little_space.classList.add("little-space")
+                        bottomDiv.appendChild(little_space)
+                    }
+                });
+                bottom_section.appendChild(bottomDiv)
             }
+
+
         });
         rowNum++
         periodic_table.append(rowDiv)
     });
+    // Space between the main table and that section below it.
+
+    var spacer = document.createElement("div");
+    spacer.classList.add("row");
+    var spacer_element = document.createElement("div");
+    spacer_element.classList.add("inbetween-space")
+    spacer.appendChild(spacer_element)
+    periodic_table.appendChild(spacer);
+    periodic_table.appendChild(bottom_section)
 }
 
 get_elements()
