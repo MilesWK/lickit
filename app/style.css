@@ -113,6 +113,7 @@ font-size: 13px;}
     align-items: center;
     background-color: rgb(126, 126, 255);
     width: 100%;
+    z-index: 1000;
 
 }
 
@@ -159,6 +160,7 @@ font-size: 13px;}
     border-radius: 20px;
     margin: 20px;
     padding: 10px;
+    z-index: 9999;
 }
 
 .description_title {

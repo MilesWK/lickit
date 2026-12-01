@@ -156,9 +156,12 @@ async function get_elements() {
     spacer.appendChild(spacer_element)
     periodic_table.appendChild(spacer);
     periodic_table.appendChild(bottom_section)
+
+
 }
 
 get_elements()
+
 
 
 
@@ -200,3 +203,4 @@ get_elements()
 // }
 
 // update_json()
+
