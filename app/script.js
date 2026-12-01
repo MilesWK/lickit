@@ -2,10 +2,6 @@
 
 const periodic_table = document.getElementById("periodic-table")
 
-function add_title(description) {
-    alert(description.description)
-}
-
 // This big function makes an element for the periodic table.
 // It is very complicated, and even I have trouble understanding what I wrote
 // So I put those comments.
@@ -28,8 +24,8 @@ function make_element(element) {
     element_row.classList.add("element-row")         // Add the class to that row
     var elementNumber = document.createElement("p")  // Create "paragraph 1"
     elementNumber.textContent = element.element      // Add text to "paragraph 1"
-  //  var atomicNumber = document.createElement("p")   // Create "Paragraph 2"
-   // atomicNumber.textContent = "1" // TODO: GET ACTUAL NUMBER
+    //  var atomicNumber = document.createElement("p")   // Create "Paragraph 2"
+    // atomicNumber.textContent = "1" // TODO: GET ACTUAL NUMBER
     element_row.appendChild(elementNumber)           // Append "paragraph 1" to "Second Div"
     //element_row.appendChild(atomicNumber)            // Append "paragraph 2" to "second Div"
 
@@ -44,8 +40,28 @@ function make_element(element) {
     element_div.appendChild(element_row)             // Append "Second Div" to "First Div"
     element_div.appendChild(element_symbol)          // Append "Paragraph 3" to "First Div"
     element_div.appendChild(element_name)            // Append "Paragraph 4" to "First Div"
-    element_div.addEventListener('click', () => {    // When A user clicks the element, this will be called.
-        add_title(element)
+
+
+
+    element_div.addEventListener('click', () => {
+        var lick_description = document.createElement("div")
+        var lick_desc_title = document.createElement("p")
+        var lick_desc_text = document.createElement("p")
+        var click_to_exit = document.createElement("p")
+
+        lick_desc_title.textContent = element.lick
+        lick_desc_text.textContent = element.description
+        click_to_exit.textContent = "(click anywhere to exit)"
+        lick_description.classList.add("desc")
+        lick_desc_title.classList.add("description_title")
+        lick_desc_text.classList.add("description_text")
+        click_to_exit.classList.add("click_to_exit")
+        lick_description.appendChild(lick_desc_title)
+        lick_description.appendChild(lick_desc_text)
+        element_div.appendChild(lick_description)
+        document.addEventListener("mousedown", (event) => {
+            lick_description.classList.add("hidden")
+        })
     });
 
     return element_div;
@@ -85,7 +101,7 @@ async function get_elements() {
         rowDiv.classList.add("row")
         rowDiv.id = `row${rowNum}`;
         row.forEach((column) => {
-            console.log(eleNum)
+            //console.log(eleNum)
             if (column === 1) {
                 var element = result.find(element2 => element2.element === String(eleNum));
 
