@@ -134,11 +134,12 @@ font-size: 13px;}
     text-decoration: none;
 }
 
-.nav h1 {
+.title2 a {
+    font-size: 30px;
     margin: 5px;
 }
 
-.title {
+.title2 {
     padding: 5px;
 }
 

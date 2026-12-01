@@ -66,3 +66,47 @@ body, html {
     display: flex;
     padding: 0px 50px;
 }
+
+.nav {
+    overflow: hidden;
+    position: fixed;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgb(126, 126, 255);
+    width: 100%;
+    z-index: 1000;
+
+}
+
+.inner-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin: 0px 40px;
+    font-family: "Google Sans Flex", sans-serif;
+  font-variation-settings:
+    "ROND" 100;
+}
+
+.inner-nav a {
+    color: black;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.title2 a {
+    font-size: 30px;
+    margin: 5px;
+}
+
+.title2 {
+    padding: 5px;
+}.inbetween-space {
+    height: 30px;
+}
+#tagline {
+    text-align: center;
+    margin: 0;
+}
